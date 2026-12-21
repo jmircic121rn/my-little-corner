@@ -1,5 +1,5 @@
 /* Posters: giant squeezed letters, melting edges, a puppy walking through them */
-:root{color-scheme:light;--ink:#1c1614;--paper:#fff6e3;--bg:#ff9ac6;--big:#c4122f;--fg:#1c1614;--b:3px solid var(--ink);--d:'Lilita One',Impact,sans-serif;--s:'Caveat Brush','Comic Sans MS',cursive}
+:root{color-scheme:light;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--ink:#1c1614;--paper:#fff6e3;--bg:#ff9ac6;--big:#c4122f;--fg:#1c1614;--b:3px solid var(--ink);--d:'Lilita One',Impact,sans-serif;--s:'Caveat Brush','Comic Sans MS',cursive}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.4 Grandstander,'Comic Sans MS',cursive;overflow-x:clip}
@@ -9,15 +9,15 @@ h2{font-size:33px;transform:scaleY(1.28);transform-origin:0 60%;color:var(--big)
 button,input,textarea,select{font:inherit;color:inherit}
 button,.btn{cursor:pointer;min-height:44px;border:3px solid currentColor;background:none;border-radius:24px;padding:6px 16px;font:400 18px/1.2 var(--d);text-decoration:none;color:inherit;display:inline-block}
 :focus-visible,label:focus-within{outline:3px solid currentColor;outline-offset:3px}
-.phone{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;background:#d4182f}
-main{flex:1;overflow:hidden auto;background:var(--end,var(--paper))}
-nav{display:grid;grid-template-columns:.9fr 1.18fr .9fr 1.12fr .85fr .9fr 1.1fr;background:#d4182f;color:#fff;padding:7px 4px max(8px,env(safe-area-inset-bottom))}
-nav button{border:0;padding:5px 0 3px;font:600 13px/1.1 Grandstander,sans-serif;border-radius:16px;letter-spacing:-.03em}
-nav svg{width:27px;height:27px;display:block;margin:0 auto 2px}nav [aria-current]{background:var(--paper);color:#b30f25}
-.hero{position:relative;background:var(--bg);color:var(--fg);overflow:hidden}.hero>svg{display:block;width:100%}
+.phone{position:fixed;inset:0;max-width:560px;margin:auto;overflow:hidden}
+main{height:100%;overflow:hidden auto;padding-bottom:calc(88px + max(10px,var(--sb) - 6px));background:var(--end,var(--paper))}
+nav{position:absolute;left:14px;right:14px;bottom:max(12px,calc(var(--sb) - 6px));display:flex;justify-content:space-between;gap:2px;background:#d4182f;color:#fff;border:3px solid var(--paper);border-radius:34px;padding:6px}
+nav button{flex:1 1 0;min-height:50px;border:0;padding:0;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:17px;line-height:1}
+nav svg{width:28px;height:28px;flex:none}nav span{display:none}nav [aria-current]{flex:0 0 auto;padding:0 13px 0 10px;background:var(--paper);color:#b30f25}nav [aria-current] span{display:inline}
+.hero{position:relative;padding-top:var(--st);background:var(--bg);color:var(--fg);overflow:hidden}.hero>svg{display:block;width:100%}
 .hero .hand{position:absolute;font:400 25px/1.02 var(--s);transform:rotate(-5deg)}
-.date{left:20px;top:14px}.say{left:20px;bottom:15%;width:43%}.say svg{display:block;width:52px;margin:3px 0 0 62%}
-.gear{position:absolute;right:14px;top:12px;width:46px;height:46px;padding:8px;border-radius:50%}.gear svg{display:block;width:100%}
+.date{left:20px;top:calc(14px + var(--st))}.say{left:20px;bottom:15%;width:43%}.say svg{display:block;width:52px;margin:3px 0 0 62%}
+.gear{position:absolute;right:14px;top:calc(12px + var(--st));width:46px;height:46px;padding:8px;border-radius:50%}.gear svg{display:block;width:100%}
 /* a band melts upward into the one before it */
 .band{position:relative;background:var(--bg);color:var(--fg);padding:20px 20px 52px}
 .band>.drip{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:32px;display:block;fill:var(--bg);pointer-events:none}.band:nth-of-type(even)>.drip{transform:scaleX(-1)}
