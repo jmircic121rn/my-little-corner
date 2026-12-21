@@ -60,3 +60,6 @@ form{display:grid;gap:11px}label>span{display:block}input,textarea,select{width:
 .li{padding:8px 0;font:400 21px/1.15 var(--d)}.sw{display:block;margin-top:14px}.rc{padding:10px 0}.se{padding:14px 0}.se .week button[aria-pressed=true]{background:var(--bg);color:var(--hf)}
 .band .item+.item{margin-top:0}
 .cal .br{background:#c89a6b}
+
+.pk{width:100%;margin-top:14px}.pick{margin-top:18px;border-top:3px solid currentColor;padding-top:18px}.pick .chips{margin:14px 0}.pick form{margin-bottom:12px}.pick input{background:var(--paper);color:var(--ink)}
+.pick .chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}

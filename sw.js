@@ -1,5 +1,5 @@
 // Always asks the server for the newest files; the saved copy is used when offline.
-const C='corner-11',F=['./','index.html','style.css?v=11','app.js?v=11','icon.png','manifest.webmanifest'];
+const C='corner-12',F=['./','index.html','style.css?v=12','app.js?v=12','icon.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('corner-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url),own=u.origin===location.origin;if(e.request.method!=='GET'||(!own&&!/fonts\.g/.test(u.host)))return;
