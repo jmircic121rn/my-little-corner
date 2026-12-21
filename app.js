@@ -173,5 +173,9 @@ race(){S.races.push({id:uid(),n:$('#rn').value.trim(),d:$('#rd').value,k:+$('#rk
 board(){let u;try{u=new URL($('#bu').value.trim())}catch{}const m=u&&/^([a-z]{2,3}\.|www\.)?pinterest\.[a-z]{2,3}(\.[a-z]{2})?$/.test(u.hostname)&&u.pathname.match(/^\/([^/]+)\/([^/]+)/);if(!m||m[1]==='pin'){$('#be').textContent='This is not a full board link. Open the board in a browser and copy the address, like pinterest.com/you/nails. Short pin.it links do not work.';return 1}S.boards.find(b=>b.id===U.look).u=`https://www.pinterest.com/${m[1]}/${m[2]}/`;U.form=''}};
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.dataset.busy)return;f.dataset.busy=1;if(await F[f.dataset.f](f)){delete f.dataset.busy;return}save();draw(1)});
 let last=now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&last!==now()){last=now();U.sel=last;U.day=wd(last);if(!U.form)draw(1)}});
-(async()=>{db=await open();try{load(await get('state'));mine();imgs.mascot=await get('img:mascot')||localStorage.getItem('mas')||''}catch{}if(!db)U.msg='This browser is not saving data (private mode?).';draw();navigator.storage?.persist?.();if(hosted&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+(async()=>{db=await open();try{load(await get('state'));mine();imgs.mascot=await get('img:mascot')||localStorage.getItem('mas')||''}catch{}if(!db)U.msg='This browser is not saving data (private mode?).';draw();navigator.storage?.persist?.();if(hosted&&'serviceWorker'in navigator){const sw=navigator.serviceWorker,had=sw.controller;let fresh=0;
+// a new version loads by itself, but never while something is being typed
+const go=()=>{if(fresh&&!U.form&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)){fresh=0;location.reload()}};
+sw.addEventListener('controllerchange',()=>{if(had){fresh=1;go()}});
+sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){go();r.update().catch(()=>{})}})).catch(()=>{})}})();
 }
