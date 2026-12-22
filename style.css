@@ -11,9 +11,9 @@ button,.btn{cursor:pointer;min-height:44px;border:3px solid currentColor;backgro
 :focus-visible,label:focus-within{outline:3px solid currentColor;outline-offset:3px}
 .phone{position:fixed;inset:0;max-width:560px;margin:auto;overflow:hidden}
 main{height:100%;overflow:hidden auto;padding-bottom:calc(88px + max(10px,var(--sb) - 6px));background:var(--end,var(--paper))}
-nav{position:absolute;z-index:50;left:14px;right:14px;bottom:max(12px,calc(var(--sb) - 6px));display:flex;justify-content:space-between;gap:2px;background:#d4182f;color:#fff;border:3px solid var(--paper);border-radius:34px;padding:6px}
-nav button{flex:1 1 0;min-height:50px;border:0;padding:0;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:17px;line-height:1}
-nav svg{width:28px;height:28px;flex:none}nav span{display:none}nav [aria-current]{flex:0 0 auto;padding:0 13px 0 10px;background:var(--paper);color:#b30f25}nav [aria-current] span{display:inline}
+nav{position:absolute;z-index:50;left:9px;right:9px;bottom:max(12px,calc(var(--sb) - 6px));display:flex;justify-content:space-between;gap:0;background:#d4182f;color:#fff;border:3px solid var(--paper);border-radius:34px;padding:5px}
+nav button{flex:1 1 0;min-height:50px;border:0;padding:0;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:16px;line-height:1}
+nav svg{width:26px;height:26px;flex:none}nav span{display:none}nav [aria-current]{flex:0 0 auto;padding:0 11px 0 8px;background:var(--paper);color:#b30f25}nav [aria-current] span{display:inline}
 .hero{position:relative;padding-top:var(--st);background:var(--bg);color:var(--fg);overflow:hidden}.hero>svg{display:block;width:100%}
 .hero .hand{position:absolute;font:400 25px/1.02 var(--s);transform:rotate(-5deg)}
 .date{left:20px;top:calc(14px + var(--st))}.say{left:20px;bottom:15%;width:43%}.say svg{display:block;width:52px;margin:3px 0 0 62%}
@@ -66,3 +66,5 @@ form{display:grid;gap:11px}label>span{display:block}input,textarea,select{width:
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:40}.snow i{position:absolute;top:0;height:100%;animation:fall linear infinite;will-change:transform}.snow b{display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23fff' stroke-width='2.6'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4.5l3 2.5 3-2.5M9 19.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") center/contain,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg stroke='%236aa9e8' stroke-width='5'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4.5l3 2.5 3-2.5M9 19.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") center/contain;animation:drift ease-in-out infinite alternate}.snow .dot{background:#fff;border:1.5px solid #6aa9e8;border-radius:50%}
 @keyframes fall{from{transform:translateY(-24px)}to{transform:translateY(100%)}}@keyframes drift{from{transform:translateX(-12px) rotate(-30deg)}to{transform:translateX(12px) rotate(40deg)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
+
+.add{margin-bottom:12px}.item .plain{flex:none}.tick span{overflow-wrap:anywhere}
